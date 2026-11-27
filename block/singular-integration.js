@@ -23,6 +23,7 @@
     const expected = index === 0 ? 'play.google.com' : 'apps.apple.com';
     if (validHttps(store) && new URL(store).hostname === expected) button.href = store;
   });
+  if (c.testOnly === true && !entry) {setState('test_entry_required');return;}
   if (c.enabled !== true) {setState('disabled');return;}
   if (!c.sdkKey || !c.sdkSecret || !c.productId || !validBase(c.iosBaseLink)) {setState('configuration_missing');return;}
   setState('loading');
@@ -54,7 +55,8 @@
       try {
         const target = entry ? 'blockdoku-bdki://startup?policy=' + entry.policy + '&v=1' : undefined;
         const marker = entry ? 'block_startup_v1:' + (clipboard ? 'clipboard' : 'ordinary') : undefined;
-        let link = sdk.buildWebToAppLink(base, target, marker, target);
+        const installedTarget = entry ? 'blockdoku-bdki://navigate?page=daily&v=1' : undefined;
+        let link = sdk.buildWebToAppLink(base, installedTarget, marker, target);
         if (!validHttps(link) || new URL(link).hostname !== new URL(base).hostname) return;
         if (clipboard) {
           // Synchronous user activation: never await before this SDK call.
