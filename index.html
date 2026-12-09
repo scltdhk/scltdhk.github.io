@@ -43,18 +43,18 @@
                 linear-gradient(90deg, rgba(8, 28, 16, 0.84) 0%, rgba(10, 32, 18, 0.62) 44%, rgba(10, 32, 18, 0.08) 76%, rgba(10, 32, 18, 0.0) 100%),
                 url('block/assets/forest-1200.f78f856c7f05.webp'),
                 url('data:image/webp;base64,UklGRrYBAABXRUJQVlA4IKoBAABwCQCdASowAB8APt1cqEyopSQiMBqqqRAbiWwAsSVBVz5ODg28TaCPhnKCtbvJ5ryKSFZ6lnzpkrR4tVZgApAm+1qvZmWS/ZKRCkQyMVaFMUaHOyAA/vxoIdXKaKj+PDQme/ipyMobjxJshLm2CfGMmV5RgOicGcA3tfNHZ5vMGNklPqpmubwVmszyURXJo32wY5M2vGzUH+4QjxCyZtueUDO9Arl2ZDmngcRsc6g3cfellZjBSPqC2c7E8qRTm2XQznc3icBwDNu1eIdvuMUEH+z46Jz8fm0QJRc68ha+I7RFYkN3kRU2tlfRDzWytpIT4Lz5/wkC27bGFn/nmRpdYhsc0TpoD6mJdQlNxSum7DlRGpyn5/fFcD5ezzQSiH4QvTVOYmoXfmYTFFOLSIk49dw5wLieY+6RgmstQ7nAAZ9NIZP8zdchuGsuX6673LWuQN1E8Jr+B0MEND/s57gw7fC4dbbJx6QXxgk+0nwNT6GGb/QggVhkbVOCIdRi088kChqpLC2q7ETbf3VQ4ByuDEz4Y1Z8wMUsjkdWaKI+GqA6xNiFyFlqSAA=');
-            background-position: center center, center center, right center, center center;
+            background-position: center center, center center, right top, center top;
             background-size: cover, cover, cover, cover;
             background-repeat: no-repeat;
         }
         .forest-header {
             position: relative;
             z-index: 2;
-            padding: 20px 0 8px;
+            padding: 16px 0 8px;
         }
         .forest-header-inner {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
             gap: 20px;
         }
@@ -73,15 +73,18 @@
             display: inline-flex;
             align-items: center;
             gap: 24px;
+            padding-top: 4px;
         }
         .forest-nav a {
-            color: rgba(255, 246, 222, 0.88);
-            font-size: 14px;
-            font-weight: 600;
+            color: #fff6de;
+            font-size: 15px;
+            font-weight: 800;
             letter-spacing: 0.03em;
-            text-decoration: none;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 1.5px;
             transition: color 0.16s ease;
-            text-shadow: 0 1px 4px rgba(0, 12, 6, 0.6);
+            text-shadow: 0 2px 6px rgba(0, 12, 6, 0.78);
         }
         .forest-nav a:hover {
             color: #ffe29a;
