@@ -1,104 +1,509 @@
 <!DOCTYPE html>
-<html lang="zh-cn">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Solitaire Classic Limited</title>
-    <!--设置ico图标-->
+    <meta name="description" content="Solitaire Classic Limited — Creators of BLOCKDOKU: Gem Block Puzzle and Solitaire Collection.">
+    <meta name="theme-color" content="#0d2a1c">
+    <title>Solitaire Classic Limited — BLOCKDOKU &amp; Classic Puzzle Games</title>
     <link rel="shortcut icon" href="image/ico.ico">
+    <link rel="preload" as="image" href="block/assets/forest-760.b218a2b1c26d.webp" media="(max-width: 640px)" fetchpriority="high">
+    <link rel="preload" as="image" href="block/assets/forest-1200.f78f856c7f05.webp" media="(min-width: 641px)" fetchpriority="high">
+    <link rel="preload" as="image" href="block/assets/wordmark-900.3c3a5913a71e.webp" fetchpriority="high">
+    <link rel="prefetch" href="block/">
     <link rel="stylesheet" href="dist/css/style.css">
-    
+    <style>
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        body, button, input, .button {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+        }
+        .is-boxed,
+        .body-wrap {
+            background: #072619;
+        }
+        .boxed-container {
+            max-width: 1440px;
+            box-shadow: 0 24px 72px rgba(0, 12, 7, 0.55);
+        }
+
+        /* Top sunlit forest hero: BLOCKDOKU flagship */
+        .forest-hero {
+            position: relative;
+            overflow: hidden;
+            color: #fff6de;
+            background-color: #162b17;
+            background-image:
+                linear-gradient(180deg, rgba(6, 22, 13, 0.52) 0%, rgba(6, 22, 13, 0.14) 24%, rgba(6, 24, 15, 0.22) 72%, #072619 100%),
+                linear-gradient(90deg, rgba(8, 28, 16, 0.84) 0%, rgba(10, 32, 18, 0.62) 44%, rgba(10, 32, 18, 0.08) 76%, rgba(10, 32, 18, 0.0) 100%),
+                url('block/assets/forest-1200.f78f856c7f05.webp'),
+                url('data:image/webp;base64,UklGRrYBAABXRUJQVlA4IKoBAABwCQCdASowAB8APt1cqEyopSQiMBqqqRAbiWwAsSVBVz5ODg28TaCPhnKCtbvJ5ryKSFZ6lnzpkrR4tVZgApAm+1qvZmWS/ZKRCkQyMVaFMUaHOyAA/vxoIdXKaKj+PDQme/ipyMobjxJshLm2CfGMmV5RgOicGcA3tfNHZ5vMGNklPqpmubwVmszyURXJo32wY5M2vGzUH+4QjxCyZtueUDO9Arl2ZDmngcRsc6g3cfellZjBSPqC2c7E8qRTm2XQznc3icBwDNu1eIdvuMUEH+z46Jz8fm0QJRc68ha+I7RFYkN3kRU2tlfRDzWytpIT4Lz5/wkC27bGFn/nmRpdYhsc0TpoD6mJdQlNxSum7DlRGpyn5/fFcD5ezzQSiH4QvTVOYmoXfmYTFFOLSIk49dw5wLieY+6RgmstQ7nAAZ9NIZP8zdchuGsuX6673LWuQN1E8Jr+B0MEND/s57gw7fC4dbbJx6QXxgk+0nwNT6GGb/QggVhkbVOCIdRi088kChqpLC2q7ETbf3VQ4ByuDEz4Y1Z8wMUsjkdWaKI+GqA6xNiFyFlqSAA=');
+            background-position: center center, center center, right center, center center;
+            background-size: cover, cover, cover, cover;
+            background-repeat: no-repeat;
+        }
+        .forest-header {
+            position: relative;
+            z-index: 2;
+            padding: 20px 0 8px;
+        }
+        .forest-header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .studio-logo {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .studio-logo img {
+            display: block;
+            width: 156px;
+            height: auto;
+            filter: drop-shadow(0 3px 10px rgba(0, 14, 7, 0.55));
+        }
+        .forest-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .forest-nav a {
+            color: rgba(255, 246, 222, 0.88);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-decoration: none;
+            transition: color 0.16s ease;
+            text-shadow: 0 1px 4px rgba(0, 12, 6, 0.6);
+        }
+        .forest-nav a:hover {
+            color: #ffe29a;
+        }
+
+        .forest-hero-body {
+            position: relative;
+            z-index: 2;
+            padding: 44px 0 96px;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+        }
+        .forest-copy {
+            max-width: 560px;
+            text-align: left;
+        }
+        .forest-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #ffe6a8;
+            background: rgba(15, 39, 22, 0.62);
+            border: 1px solid rgba(255, 222, 140, 0.36);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            margin-bottom: 18px;
+        }
+        .forest-wordmark {
+            margin: 0 0 10px -8px;
+            width: 100%;
+            max-width: 440px;
+        }
+        .forest-wordmark img {
+            display: block;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 6px 18px rgba(10, 22, 8, 0.55));
+        }
+        .forest-subtitle {
+            margin: 4px 0 14px;
+            color: #fff6de;
+            font-size: 27px;
+            line-height: 1.22;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            text-shadow: 0 2px 10px rgba(8, 22, 10, 0.65);
+        }
+        .forest-desc {
+            margin: 0 0 22px;
+            max-width: 500px;
+            color: rgba(252, 245, 226, 0.92);
+            font-size: 16.5px;
+            line-height: 1.65;
+            text-shadow: 0 2px 8px rgba(8, 22, 10, 0.7);
+        }
+        .forest-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 0 28px;
+            padding: 0;
+            list-style: none;
+        }
+        .forest-highlights li {
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: 0.01em;
+            color: #fff1cc;
+            background: rgba(16, 40, 22, 0.58);
+            border: 1px solid rgba(255, 224, 148, 0.24);
+            border-radius: 8px;
+            padding: 6px 10px;
+            white-space: nowrap;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .forest-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+        .btn-teak {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 54px;
+            padding: 13px 28px;
+            border-radius: 12px;
+            border: 1px solid #f5c672;
+            background-color: #ffd178;
+            background-image: linear-gradient(180deg, #fff2c4f0 0%, #ffdd8be0 24%, #ffc25ee0 78%, #efab4aeb 100%), url('data:image/webp;base64,UklGRrYBAABXRUJQVlA4IKoBAADwFQCdASoAAQABPsFgrVInpaQjoCgA8BgJaW7g+B+F1k634/cetB0/7n/PfJbqBkAMX5AFB/tlV77ZORNnsIM77AzCF9MgFYyWQ6kMpzF0ALgIAQ0z3oLQj4Y65FgDMjE1fFAdCEMlJm0uwyqJ55ZjtS6Irk5H/KIZOONl5FEU0rcxVBK80jtTDw238CtxwAq9VFk+leTELLJuHzoJsVJUUTcaiCv2qHMxLBJ7CvTSExZKhEPwWIAAAP7Kkf/xvonjmc3/UpMT6VeNl13l72zN7arSw2QDwc4hUiV0bIGNEQN78yznBFF7rzY3ZaK4cS9/Aff+CkQwo0b1X6+NEl0rnDpBjKlKP+YjRjzIBjqA+wNaGNstWGqkaCQakkBbViAKJ/nTNyWAN7kdCp5FljQU3Uh48o4GeewnA2bIWN8qiRq5exN4Jp0jei365GlTu6vncp8oTkTxBTPnQnEEcxyhIlHqu7PLM2zar0nhE0SIpQT864p1KGetOFQgJf7J9NYjB/XBHi8ZVKnK66S3mZmKRjBB/ejW2Tr2ldoMlA/jnKj6VuNN0+7EAAA=');
+            background-size: auto, 420px;
+            color: #422209 !important;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            text-decoration: none !important;
+            text-shadow: 0 1px 0 #ffe7b3;
+            box-shadow: inset 0 1px 0 #fff9df, 0 3px 0 #a36522, 0 10px 24px rgba(8, 20, 8, 0.45);
+            transition: transform 0.16s ease, filter 0.16s ease;
+        }
+        .btn-teak:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+        .btn-teak:active {
+            transform: translateY(1px);
+        }
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 54px;
+            padding: 13px 22px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 238, 198, 0.34);
+            background: rgba(12, 34, 20, 0.52);
+            color: #fff4d6 !important;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none !important;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: background 0.16s ease, border-color 0.16s ease;
+        }
+        .btn-ghost:hover {
+            background: rgba(18, 48, 28, 0.72);
+            border-color: rgba(255, 232, 172, 0.56);
+        }
+        .forest-mobile-art {
+            display: none;
+        }
+
+        /* Secondary game section: Solitaire Collection */
+        .solitaire-section {
+            position: relative;
+            padding: 20px 0 88px;
+            background: linear-gradient(180deg, #072619 0%, #03331f 100%);
+        }
+        .section-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            color: rgba(243, 224, 176, 0.78);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+        .section-eyebrow::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(243, 224, 176, 0.24) 0%, rgba(243, 224, 176, 0) 100%);
+        }
+        .solitaire-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            padding: 40px 44px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(2, 42, 24, 0.65) 100%);
+            border: 1px solid rgba(243, 235, 208, 0.12);
+            box-shadow: 0 22px 52px rgba(0, 14, 8, 0.42);
+        }
+        .solitaire-copy {
+            flex: 1 1 440px;
+            min-width: 0;
+            text-align: left;
+        }
+        .solitaire-title {
+            margin: 0 0 14px;
+            color: #f5eed6;
+            font-size: 35px;
+            line-height: 1.15;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .solitaire-desc {
+            margin: 0 0 28px;
+            color: #c8ded1;
+            font-size: 17px;
+            line-height: 1.65;
+        }
+        .solitaire-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .solitaire-ctas .button {
+            min-width: 156px;
+            border-radius: 10px;
+        }
+        .solitaire-media {
+            flex: 0 1 460px;
+            min-width: 0;
+        }
+        .solitaire-media img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+        }
+
+        /* Harmonized footer */
+        .site-footer {
+            background: #0d1d17;
+        }
+        .site-footer-inner.has-top-divider::before {
+            background: rgba(243, 224, 176, 0.12);
+        }
+        .footer-copyright {
+            color: #93afa1;
+        }
+        .footer-copyright a {
+            color: #d7e8df;
+            margin-left: 6px;
+        }
+        .footer-copyright a:hover {
+            color: #ffe29a;
+        }
+
+        @media (max-width: 900px) {
+            .forest-hero {
+                background-image:
+                    linear-gradient(180deg, rgba(6, 22, 13, 0.62) 0%, rgba(8, 28, 16, 0.72) 55%, #072619 100%),
+                    url('block/assets/forest-1200.f78f856c7f05.webp'),
+                    url('data:image/webp;base64,UklGRrYBAABXRUJQVlA4IKoBAABwCQCdASowAB8APt1cqEyopSQiMBqqqRAbiWwAsSVBVz5ODg28TaCPhnKCtbvJ5ryKSFZ6lnzpkrR4tVZgApAm+1qvZmWS/ZKRCkQyMVaFMUaHOyAA/vxoIdXKaKj+PDQme/ipyMobjxJshLm2CfGMmV5RgOicGcA3tfNHZ5vMGNklPqpmubwVmszyURXJo32wY5M2vGzUH+4QjxCyZtueUDO9Arl2ZDmngcRsc6g3cfellZjBSPqC2c7E8qRTm2XQznc3icBwDNu1eIdvuMUEH+z46Jz8fm0QJRc68ha+I7RFYkN3kRU2tlfRDzWytpIT4Lz5/wkC27bGFn/nmRpdYhsc0TpoD6mJdQlNxSum7DlRGpyn5/fFcD5ezzQSiH4QvTVOYmoXfmYTFFOLSIk49dw5wLieY+6RgmstQ7nAAZ9NIZP8zdchuGsuX6673LWuQN1E8Jr+B0MEND/s57gw7fC4dbbJx6QXxgk+0nwNT6GGb/QggVhkbVOCIdRi088kChqpLC2q7ETbf3VQ4ByuDEz4Y1Z8wMUsjkdWaKI+GqA6xNiFyFlqSAA=');
+                background-position: center top, right center, center center;
+            }
+            .forest-hero-body {
+                min-height: 520px;
+                padding: 32px 0 64px;
+            }
+            .solitaire-card {
+                flex-direction: column;
+                gap: 28px;
+                padding: 28px 22px;
+            }
+            .solitaire-copy {
+                flex: none;
+                width: 100%;
+                text-align: center;
+            }
+            .solitaire-ctas {
+                justify-content: center;
+            }
+            .solitaire-media {
+                flex: none;
+                width: 100%;
+                max-width: 440px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .studio-logo img {
+                width: 124px;
+            }
+            .forest-nav {
+                gap: 14px;
+            }
+            .forest-nav a {
+                font-size: 13px;
+            }
+            .forest-hero {
+                background-image:
+                    linear-gradient(180deg, rgba(8, 26, 15, 0.72) 0%, rgba(10, 30, 17, 0.56) 54%, #072619 100%),
+                    url('block/assets/forest-760.b218a2b1c26d.webp'),
+                    url('data:image/webp;base64,UklGRrYBAABXRUJQVlA4IKoBAABwCQCdASowAB8APt1cqEyopSQiMBqqqRAbiWwAsSVBVz5ODg28TaCPhnKCtbvJ5ryKSFZ6lnzpkrR4tVZgApAm+1qvZmWS/ZKRCkQyMVaFMUaHOyAA/vxoIdXKaKj+PDQme/ipyMobjxJshLm2CfGMmV5RgOicGcA3tfNHZ5vMGNklPqpmubwVmszyURXJo32wY5M2vGzUH+4QjxCyZtueUDO9Arl2ZDmngcRsc6g3cfellZjBSPqC2c7E8qRTm2XQznc3icBwDNu1eIdvuMUEH+z46Jz8fm0QJRc68ha+I7RFYkN3kRU2tlfRDzWytpIT4Lz5/wkC27bGFn/nmRpdYhsc0TpoD6mJdQlNxSum7DlRGpyn5/fFcD5ezzQSiH4QvTVOYmoXfmYTFFOLSIk49dw5wLieY+6RgmstQ7nAAZ9NIZP8zdchuGsuX6673LWuQN1E8Jr+B0MEND/s57gw7fC4dbbJx6QXxgk+0nwNT6GGb/QggVhkbVOCIdRi088kChqpLC2q7ETbf3VQ4ByuDEz4Y1Z8wMUsjkdWaKI+GqA6xNiFyFlqSAA=');
+                background-position: center top, left top, center top;
+                background-size: cover, auto 520px, cover;
+            }
+            .forest-hero-body {
+                min-height: 0;
+                padding: 24px 0 0;
+                display: block;
+            }
+            .forest-copy {
+                max-width: none;
+                text-align: center;
+            }
+            .forest-wordmark {
+                max-width: 340px;
+                margin: 0 auto 10px;
+            }
+            .forest-subtitle {
+                font-size: 22px;
+            }
+            .forest-desc {
+                font-size: 15px;
+            }
+            .forest-highlights {
+                justify-content: center;
+            }
+            .forest-actions {
+                justify-content: center;
+            }
+            .forest-mobile-art {
+                display: block;
+                height: 300px;
+                margin: 22px -16px 0;
+                background:
+                    linear-gradient(180deg, rgba(7, 38, 25, 0) 68%, #072619 100%),
+                    url('block/assets/forest-760.b218a2b1c26d.webp') right center / auto 330px no-repeat;
+                mask-image: linear-gradient(to bottom, transparent, #000 24px);
+                -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24px);
+            }
+            .solitaire-section {
+                padding: 16px 0 56px;
+            }
+            .solitaire-title {
+                font-size: 28px;
+            }
+            .solitaire-desc {
+                font-size: 15px;
+            }
+        }
+    </style>
 </head>
-<body class="is-boxed has-animations">
+<body class="is-boxed">
     <div class="body-wrap boxed-container">
-        <header class="site-header">
-            <div class="container">
-                <div class="site-header-inner">
-                    <div class="brand header-brand">
-                        <h1 class="m-0">
-                            <a href="#">
-                                <img src="image/icon.png" width="256" height="128" viewBox="0 0 48 48" />
-                            </a>
-                        </h1>
+        <section class="forest-hero" aria-labelledby="blockdoku-hero-title">
+            <header class="forest-header">
+                <div class="container">
+                    <div class="forest-header-inner">
+                        <a class="studio-logo" href="./" aria-label="Solitaire Classic Limited home">
+                            <img src="image/icon.png" width="256" height="128" alt="Solitaire Classic Limited">
+                        </a>
+                        <nav class="forest-nav" aria-label="Primary">
+                            <a href="block/">BLOCKDOKU</a>
+                            <a href="#solitaire">Solitaire</a>
+                            <a href="mailto:support@scltdhk.com">Support</a>
+                        </nav>
                     </div>
                 </div>
+            </header>
+
+            <div class="container">
+                <div class="forest-hero-body">
+                    <div class="forest-copy">
+                        <span class="forest-pill">Flagship Wooden Gem Puzzle</span>
+                        <h1 id="blockdoku-hero-title" class="forest-wordmark">
+                            <img src="block/assets/wordmark-900.3c3a5913a71e.webp" width="900" height="293" alt="BLOCKDOKU" fetchpriority="high" decoding="sync">
+                        </h1>
+                        <p class="forest-subtitle">Gem Block Puzzle</p>
+                        <p class="forest-desc">Crafted in warm Myanmar teak and sunlit forest calm. Place blocks on a 9&times;9 board, collect 12 monthly faceted gems, explore 14 seasonal events, and unwind with built-in Mahjong and Solitaire.</p>
+                        <ul class="forest-highlights" aria-label="Key features">
+                            <li>12 Monthly Gems</li>
+                            <li>14 Seasonal Events</li>
+                            <li>3-Slot Local Save</li>
+                            <li>500 Mahjong &amp; Solitaire</li>
+                        </ul>
+                        <div class="forest-actions">
+                            <a href="block/" class="btn-teak">Explore BLOCKDOKU &rarr;</a>
+                            <a href="#solitaire" class="btn-ghost">More Studio Games</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="forest-mobile-art" role="img" aria-label="BLOCKDOKU wooden puzzle board in a sunlit forest"></div>
             </div>
-        </header>
+        </section>
 
         <main>
-            <section class="hero">
+            <section id="solitaire" class="solitaire-section" aria-labelledby="solitaire-title">
                 <div class="container">
-                    <div class="hero-inner">
-                        <div class="hero-copy">
-                            <h1 class="hero-title h2-mobile mt-0 is-revealing">Solitaire Collection</h1>
-                            <p class="hero-paragraph is-revealing">Solitaire Collection is a puzzle game that will exercise your brain. And it is an offline game, you can play it anytime and anywhere. Download it now and play the best classic solitaire game for free!</p>
-                            <p class="hero-cta is-revealing"><a class="button button-primary button-shadow" href="https://play.google.com/store/apps/details?id=com.standard.puzzle.collection.solitaire" target="_blank">Google Play</a>
-                            <p class="hero-cta2 is-revealing"><a class="button button-primary button-shadow" href="https://apps.apple.com/us/app/id6478316225" target="_blank">App Store</a>
+                    <div class="section-eyebrow">Also from Solitaire Classic Limited</div>
+                    <div class="solitaire-card">
+                        <div class="solitaire-copy">
+                            <h2 id="solitaire-title" class="solitaire-title">Solitaire Collection</h2>
+                            <p class="solitaire-desc">Solitaire Collection is a classic card puzzle game designed to sharpen your mind. Play completely offline anytime, anywhere, and enjoy timeless solitaire gameplay for free.</p>
+                            <div class="solitaire-ctas">
+                                <a class="button button-primary button-shadow" href="https://play.google.com/store/apps/details?id=com.standard.puzzle.collection.solitaire" target="_blank" rel="noopener noreferrer">Google Play</a>
+                                <a class="button button-primary button-shadow" href="https://apps.apple.com/us/app/id6478316225" target="_blank" rel="noopener noreferrer">App Store</a>
+                            </div>
                         </div>
-                        <div class="hero-illustration is-revealing">
-							<img src="image/control.png" width="586" height="443" viewBox="0 0 586 443" />
+                        <div class="solitaire-media">
+                            <img src="image/control.png" width="586" height="443" alt="Solitaire Collection gameplay preview" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
             </section>
-
-
-        <section style="padding:48px 24px;background:#263d31;color:#f7f3e9;text-align:center">
-<img src="block/assets/icon.c6edc6351bcd.webp" width="80" height="80" alt="BLOCKDOKU" style="border-radius:18px;margin:0 auto 20px">
-<h2 style="color:inherit">Discover BLOCKDOKU</h2><p>Wooden block puzzles, daily gems and seasonal journeys.</p>
-<a href="block/" class="button button-primary">Explore BLOCKDOKU</a></section>
-</main>
+        </main>
 
         <footer class="site-footer text-light">
             <div class="container">
                 <div class="site-footer-inner has-top-divider">
-                    <div class="brand footer-brand">
-                        <a href="#">
-                            
-                        </a>
+                    <div class="footer-copyright">
+                        &copy; 2026 Solitaire Classic Limited. Contact: <a href="mailto:support@scltdhk.com">support@scltdhk.com</a>
                     </div>
-                    <ul class="footer-links list-reset">
-                        <li>
-                            <a href="" target="_blank"></a>
-                        </li>
-                    </ul>
-                    <ul class="footer-social-links list-reset">
-                    </ul>
-                    <div class="footer-copyright">2023 &copy;Solitaire Classic Limited. Contact: support@scltdhk.com</div>
                 </div>
             </div>
         </footer>
     </div>
-	<!-- The core Firebase JS SDK is always required and must be listed first -->
-<script src="https://www.gstatic.com/firebasejs/7.3.0/firebase-app.js"></script>
 
-<!-- TODO: Add SDKs for Firebase products that you want to use
-     https://firebase.google.com/docs/web/setup#available-libraries -->
-<script src="https://www.gstatic.com/firebasejs/7.3.0/firebase-analytics.js"></script>
-
-<script type="module">
-    // Import the functions you need from the SDKs you need
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics.js";
-    // TODO: Add SDKs for Firebase products that you want to use
-    // https://firebase.google.com/docs/web/setup#available-libraries
-  
-    // Your web app's Firebase configuration
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-    const firebaseConfig = {
-      apiKey: "AIzaSyDOXgUlkltnFb8FOSOjMsP8zEdMeVNqdMk",
-      authDomain: "standardpuzzle-com.firebaseapp.com",
-      projectId: "standardpuzzle-com",
-      storageBucket: "standardpuzzle-com.appspot.com",
-      messagingSenderId: "853959285351",
-      appId: "1:853959285351:web:d87139d4eaabbc5840d2c2",
-      measurementId: "G-JFL8FR4GMQ"
-    };
-  
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
-  </script>
+    <script src="https://www.gstatic.com/firebasejs/7.3.0/firebase-app.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/7.3.0/firebase-analytics.js" defer></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics.js";
+        const firebaseConfig = {
+            apiKey: "AIzaSyDOXgUlkltnFb8FOSOjMsP8zEdMeVNqdMk",
+            authDomain: "standardpuzzle-com.firebaseapp.com",
+            projectId: "standardpuzzle-com",
+            storageBucket: "standardpuzzle-com.appspot.com",
+            messagingSenderId: "853959285351",
+            appId: "1:853959285351:web:d87139d4eaabbc5840d2c2",
+            measurementId: "G-JFL8FR4GMQ"
+        };
+        const app = initializeApp(firebaseConfig);
+        getAnalytics(app);
+    </script>
 </body>
 </html>
